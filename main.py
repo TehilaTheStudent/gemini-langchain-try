@@ -13,7 +13,7 @@ def main():
         return
     
     llm = ChatGoogleGenerativeAI(
-        model="gemini-pro",
+        model="gemini-2.0-flash",
         google_api_key=api_key,
         temperature=0.7
     )
