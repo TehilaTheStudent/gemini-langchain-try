@@ -1,10 +1,16 @@
 import os
+import ssl
+import urllib3
 from dotenv import load_dotenv
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain.schema import HumanMessage
 
 def main():
     load_dotenv()
+    
+    # Disable SSL verification (use with caution)
+    ssl._create_default_https_context = ssl._create_unverified_context
+    urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
     
     api_key = os.getenv("GOOGLE_API_KEY")
     if not api_key:
